@@ -176,7 +176,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 4px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{color:var(--ink-soft);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
 td.num{font-variant-numeric:tabular-nums}
-.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid;white-space:nowrap}
 .pill.good{color:var(--green);background:var(--green-soft);border-color:#b6e0c8}
 .pill.mid{color:var(--amber);background:var(--amber-soft);border-color:#eddcb0}
 .pill.bad{color:var(--red);background:var(--red-soft);border-color:#f3c2bd}
@@ -199,6 +199,8 @@ td.num{font-variant-numeric:tabular-nums}
   .hero{padding:18px 16px 4px}
   .grid,.tiles{grid-template-columns:1fr}
   .formula,.work{font-size:13px}
-  table{font-size:13.5px}
-  th,td{padding:7px 6px}
+  table{font-size:13px}
+  th,td{padding:7px 5px}
+  th{font-size:11px;letter-spacing:.2px}
+  .pill{font-size:11px;padding:1px 7px}
 }

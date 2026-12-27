@@ -295,6 +295,8 @@
         fb.innerHTML = '<b>' + (ok ? "Correct." : "Answer: " + esc(q.answer)) + '</b>' +
           '<div class="work">' + q.working.map(esc).join("\n") + '</div>';
       }
+      var cnt = app.querySelector(".count");
+      if (cnt) cnt.textContent = (st.i + 1) + " / " + st.pool.length + " · score " + st.correct + "/" + st.answered;
       next.style.display = "inline-block";
       next.focus();
     }
