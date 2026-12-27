@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMP417 — Final exam model, worked</title>
+<link rel="stylesheet" href="styles.css?v=2">
+<style>
+/* exam-page additions, same palette as the rest of the site */
+.scrollx{overflow-x:auto}
+.mx{border-collapse:collapse;margin:6px 0;font-size:14px;font-family:var(--mono);width:auto}
+.mx th{background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-faint);font-size:12px;padding:3px 7px;text-align:center}
+.mx td{border:1px solid var(--line);padding:4px 9px;text-align:center;color:#1d2b45}
+.mx td.neg{color:var(--red);background:#fffaf9}
+.mx td.zero{color:var(--ink-faint)}
+.q2maps{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.q2maps .small{margin-bottom:2px}
+.winbox{border:1px solid var(--line);border-radius:10px;background:#fbfcff;padding:10px 12px;margin:10px 0}
+.winhead{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--blue-dark)}
+.winrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.times{font-size:20px;color:var(--ink-faint)}
+.winbox .work{margin:8px 0 4px}
+.winbox p.small{margin:4px 0 0}
+.qcard{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:16px 18px;margin-bottom:14px}
+.qnum{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--blue)}
+.qtext{margin:0 0 12px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:0}
+.qcard .solution{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.qcard .solution h4{margin:16px 0 6px;font-size:14px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px}
+ul.why{margin:0;padding-left:18px}
+ul.why li{margin-bottom:8px;font-size:14.5px}
+ul.why li.right{color:var(--green);font-weight:600}
+.quizbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px}
+.quizbar #qscore{font-size:14px;color:var(--ink-faint)}
+.revealwrap{margin-top:10px}
+.ok{color:var(--green);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.note{border:1px solid var(--blue-line);background:var(--blue-soft);border-radius:12px;padding:14px 16px;margin:16px 0}
+.note.warn{border-color:#eddcb0;background:var(--amber-soft)}
+.note p:last-child{margin-bottom:0}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:12px 0}
+.keycell{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;background:#fff}
+.keycell b{display:block;font-size:12px;color:var(--ink-faint);font-weight:600}
+.keycell span{font-size:18px;font-weight:700;color:var(--blue-dark)}
+.keycell.fix{border-color:#eddcb0;background:var(--amber-soft)}
+.keycell.fix span{color:var(--amber)}
+.keycell.fix em{display:block;font-size:11px;font-style:normal;color:var(--amber)}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.toc a{border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink-soft)}
+.toc a:hover{background:var(--bg-soft);text-decoration:none;color:var(--blue-dark)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">COMP417 <span>CNN &amp; Transformers</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <nav class="nav" id="nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#/theory/cnn">Lec 9 · CNN</a>
+    <a href="index.html#/theory/tf">Lec 10 · Transformers</a>
+    <a href="index.html#/methods">How to solve</a>
+    <a href="index.html#/drill">Drill</a>
+    <a href="exam.html" class="active">Exam model</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Final exam model, worked</h1>
+    <p class="lead">Cairo University, Faculty of Science, Mathematics Department · COMP417 Neural Networks · final theoretical exam, fourth year · September 6, 2026 · 2 hours · 60 marks.</p>
+    <p class="small">The questions are retyped here from the paper, with the diagrams redrawn. Every number in every solution on this page is recomputed in your browser from the raw data of the question, not copied from the department's answer key.</p>
+  </div>
+
+  <div class="note">
+    <p><b>Is the paper's answer key right?</b> I checked all 17 items against my own computation. <b>16 are correct and 1 is wrong</b>: MCQ 3. The key marks (A) "the line y = x separates the classes", but the two negative points sit on opposite sides of that line, and no other line works either, so the true answer is (C) Not linearly separable. That is explained in full under MCQ 3.</p>
+  </div>
+
+  <div class="toc">
+    <a href="#q1">Question 1 · perceptron by the delta rule (15)</a>
+    <a href="#q2">Question 2 · convolution with stride 2 and ReLU (15)</a>
+    <a href="#q3">Question 3 · 15 multiple choice (30)</a>
+    <a href="#key">Answer key</a>
+  </div>
+
+  <h2 id="q1">Question 1 — a two-output perceptron trained by the delta rule <span class="tag">15 marks</span></h2>
+  <p>Design a single-layer perceptron with two outputs to learn the function given by the training data below, using the delta rule.</p>
+  <div id="q1body"></div>
+
+  <h2 id="q2">Question 2 — convolution, stride 2, no padding, ReLU <span class="tag">15 marks</span></h2>
+  <p>Compute the convolution post-activation output for the feature map and kernel below, with stride 2, no padding, and a ReLU activation. Show all calculations.</p>
+  <div id="q2body"></div>
+
+  <h2 id="q3">Question 3 — fifteen multiple choice <span class="tag">30 marks</span></h2>
+  <p>Pick an answer, get told whether it is right, then open the full solution: the arithmetic, and the reason each of the other three options fails.</p>
+  <div id="mcqbody"></div>
+
+  <h2 id="key">Answer key</h2>
+  <p class="small">The paper carries no answer table for the multiple choice part; the department's key is the green highlighting on each correct option. This is what those highlights say, with the one correction marked.</p>
+  <div class="keygrid" id="keygrid"></div>
+  <div class="note warn">
+    <p><b>MCQ 3 is the only disagreement.</b> The paper's key highlights (A); the correct answer is (C) Not linearly separable. The positive points (1,1), (2,2), (3,3) are collinear, the negative points (1,2) and (2,1) form a segment that crosses the positive one at (1.5,1.5), so the two convex hulls overlap and no straight line can separate the classes.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  Retyped and reworked from the COMP417 final exam model (September 6, 2026), Cairo University.
+  The paper itself is not reproduced here; the diagrams are redrawn and every solution recomputed.
+  <a href="index.html">Back to the study site</a>.
+</footer>
+
+<script src="exam-data.js?v=1"></script>
+<script src="exam.js?v=1"></script>
+<script>
+(function(){
+  var g = document.getElementById("keygrid");
+  if (!g) return;
+  var h = "";
+  EXAM.mcq.forEach(function(m){
+    var fixed = m.n === 3;
+    h += '<div class="keycell' + (fixed ? " fix" : "") + '"><b>MCQ ' + m.n + '</b><span>' + "ABCD"[m.ans] + '</span>' + (fixed ? "<em>key says A</em>" : "") + "</div>";
+  });
+  g.innerHTML = h;
+  var mb = document.getElementById("menuBtn"), nv = document.getElementById("nav");
+  if (mb) mb.addEventListener("click", function(){ nv.classList.toggle("open"); });
+})();
+</script>
+</body>
+</html>
