@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMP417 — Mock paper: CNN and Transformers</title>
+<link rel="stylesheet" href="styles.css?v=2">
+<style>
+.scrollx{overflow-x:auto}
+#q1, #q2, .solbox { font-weight:400 }
+#q1 p, #q2 p, #q1 li, #q2 li, .solbox p, .solbox li { font-weight:400; color:var(--ink) }
+#q1 h2, #q2 h2 { font-weight:700 }
+table.mat{border-collapse:collapse;margin:8px 0;display:inline-table;vertical-align:top}
+table.mat td{border:1px solid var(--line-strong);padding:4px 10px;text-align:center;font-family:var(--mono);font-size:14px;color:#1d2b45;width:auto}
+table.mat td.neg{color:var(--red);background:#fffaf9}
+#q1 table, #q2 table, .solbox table { width:auto; }
+#q1 table.mat td, #q2 table.mat td { border-bottom:1px solid var(--line-strong); }
+.mx{border-collapse:collapse;margin:6px 0;font-size:14px;font-family:var(--mono);width:auto}
+.mx td{border:1px solid var(--line);padding:4px 9px;text-align:center;color:#1d2b45}
+.mx td.neg{color:var(--red);background:#fffaf9}
+.solwrap{margin:14px 0 4px}
+.solbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.solbox h2{font-size:18px;margin:18px 0 8px}
+.solbox h3{font-size:15px;margin:14px 0 6px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px}
+.solbox table.mat{border-collapse:collapse;margin:6px 0}
+.solbox table.mat td{border:1px solid var(--line);padding:3px 8px;text-align:center;font-family:var(--mono);font-size:13px}
+.solbox table.mat td.neg{color:var(--red)}
+.qcard{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:16px 18px;margin-bottom:14px}
+.qnum{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--blue)}
+.qtext{margin:0 0 12px;font-weight:600}
+.qcard .solution{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.qcard .solution h4{margin:16px 0 6px;font-size:14px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px}
+ul.why{margin:0;padding-left:18px}
+ul.why li{margin-bottom:8px;font-size:14.5px}
+ul.why li.right{color:var(--green);font-weight:600}
+.quizbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px}
+.quizbar #qscore{font-size:14px;color:var(--ink-faint)}
+.revealwrap{margin-top:10px}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:12px 0}
+.keycell{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;background:#fff}
+.keycell b{display:block;font-size:12px;color:var(--ink-faint);font-weight:600}
+.keycell span{font-size:18px;font-weight:700;color:var(--blue-dark)}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.toc a{border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink-soft)}
+.toc a:hover{background:var(--bg-soft);text-decoration:none;color:var(--blue-dark)}
+.mk{float:right;font-size:13px;color:var(--ink-faint);font-weight:600}
+ol.parts{margin:8px 0 8px 20px;padding:0}
+ol.parts li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">COMP417 <span>CNN &amp; Transformers</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <nav class="nav" id="nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#/theory/cnn">Lec 9 · CNN</a>
+    <a href="index.html#/theory/tf">Lec 10 · Transformers</a>
+    <a href="index.html#/methods">How to solve</a>
+    <a href="index.html#/drill">Drill</a>
+    <a href="exam.html">Exam model</a>
+    <a href="mock.html" class="active">Mock paper</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Mock paper: CNN and Transformers</h1>
+    <p class="lead">Written in the style of the department's final paper, covering Lecture 9 and Lecture 10. 60 marks, 2 hours, three questions.</p>
+    <p class="small">Attempt it with a timer first: the questions are below with no hints. Solutions open one at a time, and each multiple-choice explanation says why the other three options fail.</p>
+  </div>
+
+  <div class="toc">
+    <a href="#q1">Question 1 · conv layer, parameters, pooling (15)</a>
+    <a href="#q2">Question 2 · attention and positional encoding (15)</a>
+    <a href="#q3">Question 3 · 15 multiple choice (30)</a>
+    <a href="#key">Answer key</a>
+  </div>
+
+  <h2 id="q1">Question 1</h2>
+  <div id="q1"></div>
+  <div id="q1sol"></div>
+
+  <h2 id="q2">Question 2</h2>
+  <div id="q2"></div>
+  <div id="q2sol"></div>
+
+  <h2 id="q3">Question 3 — fifteen multiple choice</h2>
+  <p>Pick an answer, get told whether it is right, then open the explanation: the arithmetic and the reason each of the other three fails.</p>
+  <div id="mcqbody"></div>
+
+  <h2 id="key">Answer key</h2>
+  <div class="keygrid" id="keygrid"></div>
+</main>
+
+<footer class="foot">
+  Mock paper written for COMP417 revision, in the style of the September 2026 final. Every number recomputed.
+  <a href="index.html">Back to the study site</a>.
+</footer>
+
+<script src="mock-data.js?v=1"></script>
+<script src="mock.js?v=1"></script>
+<script>
+(function(){
+  var mb=document.getElementById("menuBtn"), nv=document.getElementById("nav");
+  if (mb) mb.addEventListener("click", function(){ nv.classList.toggle("open"); });
+})();
+</script>
+</body>
+</html>
